@@ -1,0 +1,22 @@
+{
+    "name": "medextractor (Python 3.12, CPU)",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "remoteUser": "vscode",
+    "mounts": [
+        "source=medextractor-cache-${devcontainerId},target=/home/vscode/.cache,type=volume"
+    ],
+    "postCreateCommand": "uv sync --locked",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance"
+            ],
+            "settings": {
+                "python.defaultInterpreterPath": "/home/vscode/.venvs/medextractor/bin/python"
+            }
+        }
+    }
+}
